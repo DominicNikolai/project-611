@@ -2,26 +2,28 @@
 import { baseUrl } from '@/utils/functions';
 ---
 
-<header class="panel">
+<header class='panel'>
   <h1>Adjust a shader on Scroll</h1>
-  <p>Each image is its own WebGL canvas. GSAP feeds scroll velocity to the shader.</p>
+  <p>
+    Each image is its own WebGL canvas. GSAP feeds scroll velocity to the shader.
+  </p>
 </header>
-<div class="frame" data-img={baseUrl('/assets/site-landscape-13.jpg')}></div>
-<div class="frame" data-img={baseUrl('/assets/site-landscape-12.jpg')}></div>
-<div class="frame" data-img={baseUrl('/assets/site-landscape-11.jpg')}></div>
-<div class="frame" data-img={baseUrl('/assets/site-landscape-10.jpg')}></div>
-<div class="frame" data-img={baseUrl('/assets/site-landscape-9.jpg')}></div>
-<div class="frame" data-img={baseUrl('/assets/site-landscape-8.jpg')}></div>
-<div class="frame" data-img={baseUrl('/assets/site-landscape-7.jpg')}></div>
-<div class="frame" data-img={baseUrl('/assets/site-landscape-6.jpg')}></div>
-<div class="frame" data-img={baseUrl('/assets/site-landscape-5.jpeg')}></div>
-<div class="frame" data-img={baseUrl('/assets/site-landscape-4.jpg')}></div>
-<div class="frame" data-img={baseUrl('/assets/site-landscape-3.jpg')}></div>
-<div class="frame" data-img={baseUrl('/assets/site-landscape-2.jpg')}></div>
-<div class="frame" data-img={baseUrl('/assets/site-landscape-1.jpg')}></div>
-<div class="spacer"></div>
+<div class='frame' data-img={baseUrl('/assets/site-landscape-13.jpg')}></div>
+<div class='frame' data-img={baseUrl('/assets/site-landscape-12.jpg')}></div>
+<div class='frame' data-img={baseUrl('/assets/site-landscape-11.jpg')}></div>
+<div class='frame' data-img={baseUrl('/assets/site-landscape-10.jpg')}></div>
+<div class='frame' data-img={baseUrl('/assets/site-landscape-9.jpg')}></div>
+<div class='frame' data-img={baseUrl('/assets/site-landscape-8.jpg')}></div>
+<div class='frame' data-img={baseUrl('/assets/site-landscape-7.jpg')}></div>
+<div class='frame' data-img={baseUrl('/assets/site-landscape-6.jpg')}></div>
+<div class='frame' data-img={baseUrl('/assets/site-landscape-5.jpeg')}></div>
+<div class='frame' data-img={baseUrl('/assets/site-landscape-4.jpg')}></div>
+<div class='frame' data-img={baseUrl('/assets/site-landscape-3.jpg')}></div>
+<div class='frame' data-img={baseUrl('/assets/site-landscape-2.jpg')}></div>
+<div class='frame' data-img={baseUrl('/assets/site-landscape-1.jpg')}></div>
+<div class='spacer'></div>
 
-<script >
+<script>
   import * as THREE from 'three';
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -46,7 +48,7 @@ import { baseUrl } from '@/utils/functions';
           v: 0,
           s: 0,
           duration: 0.8,
-          ease: "sine.inOut",
+          ease: 'sine.inOut',
           overwrite: true
         });
       }
@@ -105,7 +107,7 @@ import { baseUrl } from '@/utils/functions';
     }
   `;
 
-  document.querySelectorAll<HTMLElement>(".frame").forEach(initFrame);
+  document.querySelectorAll<HTMLElement>('.frame').forEach(initFrame);
 
   function initFrame(frameEl: HTMLElement) {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -136,9 +138,9 @@ import { baseUrl } from '@/utils/functions';
     const mesh = new THREE.Mesh(geom, mat);
     scene.add(mesh);
 
-    const url = frameEl.getAttribute("data-img");
+    const url = frameEl.getAttribute('data-img');
     const loader = new THREE.TextureLoader();
-    loader.setCrossOrigin("anonymous");
+    loader.setCrossOrigin('anonymous');
     loader.load(url!, (tex: THREE.Texture) => {
       tex.colorSpace = THREE.SRGBColorSpace;
 
