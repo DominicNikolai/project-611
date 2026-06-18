@@ -26,12 +26,9 @@ import { baseUrl } from '@/utils/functions';
   import * as THREE from 'three';
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
   gsap.registerPlugin(ScrollTrigger);
-
   const velocityProxy = { v: 0, s: 0 };
   const clamp = gsap.utils.clamp(-2000, 2000);
-
   ScrollTrigger.create({
     start: 0,
     end: () => document.documentElement.scrollHeight - window.innerHeight,
